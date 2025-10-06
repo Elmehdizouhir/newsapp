@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SauvegardeComponent } from './sauvegarde.component';
+import { backupComponent } from './backup.component';
 
-describe('SauvegardeComponent', () => {
-  let component: SauvegardeComponent;
-  let fixture: ComponentFixture<SauvegardeComponent>;
+describe('backupComponent', () => {
+  let component: backupComponent;
+  let fixture: ComponentFixture<backupComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SauvegardeComponent]
+      imports: [backupComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SauvegardeComponent);
+    fixture = TestBed.createComponent(backupComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

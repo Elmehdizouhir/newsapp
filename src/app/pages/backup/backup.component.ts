@@ -8,9 +8,11 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { HeaderComponent } from "../../Components/header/header.component";
+import { Subscription } from 'rxjs';
+import { TranslateService } from '../../services/translate.service';
 
 
-// Définition du pipe dans le même fichier
+// Pipe definition in the same file
 @Pipe({
   name: 'stripHtml',
   standalone: true
@@ -18,14 +20,14 @@ import { HeaderComponent } from "../../Components/header/header.component";
 export class StripHtmlPipe implements PipeTransform {
   transform(value: string): string {
     if (!value) return '';
-    // Supprime les balises HTML et nettoie les espaces
+    // Removes HTML tags and cleans spaces
     return value.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
   }
 }
 interface Article {
   title: string;
   description: string;
-  content: string;
+  thrilled: string;
   url: string;
   urlToImage: string;
   author: string;
@@ -49,38 +51,44 @@ interface Article {
     MatProgressSpinnerModule,
     HeaderComponent
 ],
-  templateUrl: './sauvegarde.component.html',
-  styleUrl: './sauvegarde.component.css'
+  templateUrl: './backup.component.html',
+  styleUrl: './backup.component.css'
 })
-export class SauvegardeComponent implements OnInit {
-  
-  sauvegardes: Article[] = [];
+export class backupComponent implements OnInit {
+  translations$: any;
+  private subscription: Subscription | undefined;
+  backups: Article[] = [];
   isLoading = true;
-
+  langueExcute:string='';
   constructor(
     private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    public translate: TranslateService
   ) {}
 
   ngOnInit(): void {
-    this.chargerSauvegardes();
+    this.translations$ = this.translate.translations$; // initialise après injection
+  this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+  this.subscription = this.translations$.subscribe();
+    this.loadBackups();
   }
 
-  chargerSauvegardes(): void {
+  loadBackups(): void {
     setTimeout(() => {
       try {
-        const sauvegardesStorage = localStorage.getItem('sauvegardes');
-        this.sauvegardes = sauvegardesStorage ? JSON.parse(sauvegardesStorage) : [];
+        const backupsStorage = localStorage.getItem('sauvegardes');
+        this.backups = backupsStorage ? JSON.parse(backupsStorage) : [];
       } catch (error) {
         console.error('Erreur chargement sauvegardes:', error);
-        this.sauvegardes = [];
+        this.backups = [];
       }
       this.isLoading = false;
     }, 500);
   }
 
   ouvrirArticle(article: Article): void {
-    // Stocker l'article pour le modal de détail
+    // Store item for detail modal
     localStorage.setItem('currentArticle', JSON.stringify(article));
     this.router.navigate(['/article']);
   }
@@ -90,11 +98,11 @@ export class SauvegardeComponent implements OnInit {
     window.open(url, '_blank');
   }
 
-  supprimerSauvegarde(article: Article, event: Event): void {
+  deleteBackup(article: Article, event: Event): void {
     event.stopPropagation();
     
-    this.sauvegardes = this.sauvegardes.filter(a => a.url !== article.url);
-    localStorage.setItem('sauvegardes', JSON.stringify(this.sauvegardes));
+    this.backups = this.backups.filter(a => a.url !== article.url);
+    localStorage.setItem('sauvegardes', JSON.stringify(this.backups));
     
     this.snackBar.open('🗑️ Article supprimé des sauvegardes', 'Fermer', {
       duration: 3000,
@@ -102,9 +110,9 @@ export class SauvegardeComponent implements OnInit {
     });
   }
 
-  viderSauvegardes(): void {
+  emptyBackups(): void {
     if (confirm('Êtes-vous sûr de vouloir supprimer toutes vos sauvegardes ?')) {
-      this.sauvegardes = [];
+      this.backups = [];
       localStorage.setItem('sauvegardes', JSON.stringify([]));
       
       this.snackBar.open('🗑️ Toutes les sauvegardes ont été supprimées', 'Fermer', {
@@ -120,7 +128,7 @@ export class SauvegardeComponent implements OnInit {
   }
 
   get nombreSauvegardes(): number {
-    return this.sauvegardes.length;
+    return this.backups.length;
   }
   retour(): void {
     this.router.navigate(['/home']);

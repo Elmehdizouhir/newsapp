@@ -14,6 +14,8 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { HeaderComponent } from "../../Components/header/header.component";
 import { CardComponent } from "../../Components/card/card.component";
+import { TranslateService } from '../../services/translate.service';
+import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-home',
@@ -26,11 +28,12 @@ import { CardComponent } from "../../Components/card/card.component";
     MatIconModule,
     MatSelectModule,
     MatProgressSpinnerModule,
+    HttpClientModule,
     MatSnackBarModule, HeaderComponent, CardComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   articles: Article[] = [];
   isLoading: boolean = false;
   currentPage: number = 1;
@@ -39,9 +42,9 @@ export class HomeComponent implements OnInit {
   
   currentCountry: string = 'fr';
   currentCategory: string = 'general';
-  
-  
-
+  translations$: any;
+  langueExcute:string='';
+  private subscription: Subscription | undefined;
   private newsSubscription: Subscription | undefined;
 
   constructor(
@@ -49,15 +52,25 @@ export class HomeComponent implements OnInit {
     private authService: AuthService,
     private snackBar: MatSnackBar,
     private router: Router
-  ) {}
+    ,public translate: TranslateService
+    
+  ) {this.translations$ = this.translate.translations$;}
 
   ngOnInit() {
-    if (!this.authService.isLoggedIn()) {
-      this.router.navigate(['/login']);
-      return;
-    }
-    this.loadArticles();
+    this.translations$ = this.translate.translations$; // initialise après injection
+     this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+  if (!this.authService.isLoggedIn()) {
+    this.router.navigate(['']);
+    return;
   }
+  
+    // tu peux t'abonner si besoin
+    this.subscription = this.translations$.subscribe();
+    this.loadArticles();
+ 
+}
+
 
   loadArticles() {
     if (!this.authService.isLoggedIn()) {
@@ -165,7 +178,7 @@ export class HomeComponent implements OnInit {
     if (this.newsSubscription) {
       this.newsSubscription.unsubscribe();
     }
+    if (this.subscription) this.subscription.unsubscribe();
   }
 }
-
 

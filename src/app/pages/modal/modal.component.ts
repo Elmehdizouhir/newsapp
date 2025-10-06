@@ -7,9 +7,11 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { HeaderComponent } from "../../Components/header/header.component";
 import { MatCardModule } from "@angular/material/card";
+import { Subscription } from 'rxjs';
+import { TranslateService } from '../../services/translate.service';
 
-// Pipe dans un fichier séparé
-// Pipe défini dans le même fichier
+// Pipe into a separate file
+// Pipe defined in the same file
 @Pipe({
   name: 'stripHtml',
   standalone: true
@@ -20,11 +22,11 @@ export class StripHtmlPipe implements PipeTransform {
     return value.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
   }
 }
-// Interface pour typer l'article
+// Interface for typing the article
 interface Article {
   title: string;
   description: string;
-  content: string;
+  thrilled: string;
   url: string;
   urlToImage: string;
   author: string;
@@ -45,25 +47,31 @@ interface Article {
     MatSnackBarModule,
     MatProgressSpinnerModule,
     MatCardModule,
-    StripHtmlPipe // Import du pipe
+    StripHtmlPipe // Importing the pipe
   ],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.css'
 })
 export class ModalComponent implements OnInit {
-  
+  translations$: any;
+  private subscription: Subscription | undefined;
   article: Article | null = null;
   isLoading = true;
-  
+  langueExcute:string='';
   @Output() openArticle = new EventEmitter<string>();
 
   constructor(
     private router: Router,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    public translate: TranslateService
   ) {}
 
   ngOnInit(): void {
-    // Simuler un chargement
+    // Simulate a load
+    this.translations$ = this.translate.translations$; // initialise après injection
+    this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+  this.subscription = this.translations$.subscribe();
     setTimeout(() => {
       this.loadArticle();
     }, 300);
@@ -96,16 +104,16 @@ export class ModalComponent implements OnInit {
     }
   }
 
-  sauvegarder(): void {
+  toSafeguard(): void {
     if (!this.article) return;
 
-    let sauvegardes: Article[] = JSON.parse(localStorage.getItem('sauvegardes') || '[]');
+    let backups: Article[] = JSON.parse(localStorage.getItem('sauvegardes') || '[]');
     
-    const dejaSauvegarde = sauvegardes.some((a: Article) => a.url === this.article!.url);
+    const dejaSauvegarde = backups.some((a: Article) => a.url === this.article!.url);
     
     if (!dejaSauvegarde) {
-      sauvegardes.push(this.article);
-      localStorage.setItem('sauvegardes', JSON.stringify(sauvegardes));
+      backups.push(this.article);
+      localStorage.setItem('sauvegardes', JSON.stringify(backups));
       this.showSuccess('✅ Article sauvegardé avec succès');
     } else {
       this.showWarning('⚠️ Cet article est déjà sauvegardé');
@@ -143,7 +151,7 @@ export class ModalComponent implements OnInit {
     this.router.navigate(['/home']);
   }
 
-  // Gestion des images manquantes
+  // Managing missing images
   onImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
     img.src = '/assets/images/news-placeholder.jpg';

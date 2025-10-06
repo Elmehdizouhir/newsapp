@@ -16,6 +16,8 @@ import { NewsService, EverythingParams, Article } from '../../services/news.serv
 import { AuthService } from '../../services/auth.service';
 import { HeaderComponent } from "../../Components/header/header.component";
 import { MatChipsModule } from '@angular/material/chips';
+import { TranslateService } from '../../services/translate.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-everything',
@@ -58,7 +60,10 @@ export class EverythingComponent implements OnInit {
   totalResults: number = 0;
   pageSize: number = 12;
   hasSearched: boolean = false;
-
+  langueExcute : string='';
+  translations$: any;
+  private subscription: Subscription | undefined;
+  
   languages = [
     { value: 'fr', label: 'Français' },
     { value: 'en', label: 'English' },
@@ -71,7 +76,7 @@ export class EverythingComponent implements OnInit {
     { value: 'zh', label: '中文' },
     { value: 'ja', label: '日本語' }
   ];
-  // Liste des sources disponibles (exemple)
+  // List of available sources (example)
   sources = [
     { id: 'bbc-news', name: 'BBC News' },
     { id: 'cnn', name: 'CNN' },
@@ -91,11 +96,16 @@ export class EverythingComponent implements OnInit {
   constructor(
     private newsService: NewsService,
     private authService: AuthService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    public translate: TranslateService
   ) {}
 
   ngOnInit() {
-    // Optionnel: charger des articles par défaut au chargement
+    // Optional: Load default items on load
+    this.translations$ = this.translate.translations$; // initialise après injection
+    this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+  this.subscription = this.translations$.subscribe();
   }
 
   onSearch() {
@@ -111,10 +121,10 @@ export class EverythingComponent implements OnInit {
 
   this.currentPage = 1;
   this.hasSearched = true;
- this.onSourceChange(); // ✅ Mettre à jour les chips
+ this.onSourceChange(); // ✅ Update chips
   if (this.searchQuery.trim() && this.selectedSource.length > 0) {
-    // Si les deux sont présents, tu peux décider : fusionner ou priorité à la recherche
-    this.performSearch(); // priorité à la recherche
+    // If both are present, you can decide: merge or prioritize search
+    this.performSearch(); // priority to research
   } else if (this.searchQuery.trim()) {
     this.performSearch();
   } else if (this.selectedSource.length) {
@@ -162,7 +172,7 @@ onGetHeadlinesBySource() {
       sortBy: this.selectedSortBy
     };
 
-    // Formater les dates
+    // Format dates
     if (this.fromDate) {
       params.from = this.formatDateForAPI(this.fromDate);
     }
@@ -241,7 +251,7 @@ previousPage() {
     this.hasSearched = false;
     this.totalResults = 0;
     this.currentPage = 1;
-    this.sourceChips = []; // ✅ Réinitialiser les chips
+    this.sourceChips = []; // ✅ Reset chips
     this.selectedSource=[]
   }
 
@@ -260,7 +270,7 @@ previousPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Validation des dates
+  // Validation of dates
   get minToDate(): Date | null {
     return this.fromDate ? new Date(this.fromDate) : null;
   }

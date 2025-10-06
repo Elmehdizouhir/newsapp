@@ -5,6 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Article } from '../../services/news.service';
 import { Router, RouterModule } from '@angular/router';
+import { Subscription } from 'rxjs';
+import { TranslateService } from '../../services/translate.service';
 
 @Component({
   selector: 'app-card',
@@ -17,9 +19,20 @@ import { Router, RouterModule } from '@angular/router';
   styleUrl: './card.component.css'
 })
 export class CardComponent {
-  constructor(private router: Router) {}
+  translations$: any;
+  langueExcute:string='';
+  private subscription: Subscription | undefined;
+  constructor(private router: Router,public translate: TranslateService) {}
 @Input() articles: Article[] = [];
   @Output() openArticle = new EventEmitter<string>();
+
+  ngOnInit() {
+    this.translations$ = this.translate.translations$; // initialise après injection
+    this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+    
+     this.subscription = this.translations$.subscribe();
+  }
 
   formatDate(dateString: string): string {
     const date = new Date(dateString);
@@ -36,10 +49,10 @@ openModal(article: any) {
   this.router.navigate(['/modal']);
 }
 
-  sauvegarder(article: any) {
+  toSafeguard(article: any) {
     let sauvegardes = JSON.parse(localStorage.getItem('sauvegardes') || '[]');
 
-    // Vérifier si l'article existe déjà (ex: basé sur le titre ou l'URL)
+    // Check if the article already exists (eg based on title or URL)
     const existe = sauvegardes.some((a: any) => a.url === article.url);
 
     if (!existe) {
@@ -49,5 +62,10 @@ openModal(article: any) {
     } else {
       alert('⚠️ Article déjà sauvegardé');
     }
+  }
+
+  ngOnDestroy() {
+    
+    if (this.subscription) this.subscription.unsubscribe();
   }
 }

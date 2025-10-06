@@ -395,6 +395,46 @@
   }
 }
 
+
+
+/* Conteneur du select */
+.mat-select-language {
+  width: 120px;              /* Largeur fixe adaptée */
+  margin-left: 16px;         /* Espacement par rapport aux éléments voisins */
+  font-size: 14px;           /* Taille du texte */
+}
+
+/* Apparence du trigger (zone affichant la valeur sélectionnée) */
+.mat-select-language .mat-select-trigger {
+  background-color: #1976d2; /* Couleur de fond (ex: toolbar) */
+  color: #fff;               /* Couleur du texte */
+  border-radius: 4px;        /* Coins arrondis */
+  padding: 4px 8px;
+}
+
+/* Texte affiché dans le select */
+.mat-select-language .mat-select-value-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Flèche du dropdown */
+.mat-select-language .mat-select-arrow {
+  color: #fff;
+}
+
+/* Style des options dans le menu déroulant */
+.mat-select-language .mat-select-panel .mat-option {
+  font-size: 14px;
+  color: #000;               /* Couleur du texte des options */
+  background-color: #fff;    /* Fond blanc du menu */
+}
+
+/* Option sélectionnée */
+.mat-select-language .mat-select-panel .mat-option.mat-selected {
+  background-color: #e3f2fd; /* Couleur de surbrillance */
+}
+
 /* Correction pour les très petits écrans */
 @media (max-width: 360px) {
   .mobile-filters {

@@ -11,11 +11,11 @@ export class SaveArticleService {
   saveArticle(article: Article): void {
     const savedArticles = this.getSavedArticles();
     
-    // Vérifier si l'article est déjà sauvegardé
+    // Check if the article is already saved
     const existingIndex = savedArticles.findIndex(a => a.url === article.url);
     
     if (existingIndex === -1) {
-      savedArticles.unshift(article); // Ajouter au début
+      savedArticles.unshift(article); // Add to start
       localStorage.setItem(this.SAVED_ARTICLES_KEY, JSON.stringify(savedArticles));
     }
   }

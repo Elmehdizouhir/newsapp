@@ -1,4 +1,4 @@
-<div *ngIf="articles.length > 0" class="articles-grid">
+<div *ngIf="articles.length > 0 && translations$ | async as translations" class="articles-grid" >
       <mat-card 
         *ngFor="let article of articles" 
         class="article-card" 
@@ -26,14 +26,14 @@
         <button mat-button color="primary" 
                 (click)="openModal(article)">
           <mat-icon>open_in_new</mat-icon>
-          Lire l'article
+          {{ translate.translate('CARD.READ_ARTICLE') }}
         </button>
 
 
         <!-- Sauvegarde locale -->
-        <button mat-button color="accent" (click)="sauvegarder(article)">
+        <button mat-button color="accent" (click)="toSafeguard(article)">
           <mat-icon>bookmark</mat-icon>
-          Sauvegarder
+          {{ translate.translate('CARD.SAVE_ARTICLE') }}
         </button>
       </mat-card-actions>
 

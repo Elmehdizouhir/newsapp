@@ -1,52 +1,52 @@
 <app-header/>
-<div class="sauvegardes-container">
-  <!-- En-tête -->
-  <header class="sauvegardes-header">
+<div class="backups-container" *ngIf="translations$ | async as translations" class="home-container">
+  <!-- Stubborn-->
+  <header class="backups-header">
     <div class="header-content">
       <button mat-icon-button class="back-button" (click)="retour()">
         <mat-icon>arrow_back</mat-icon>
       </button>
       <div class="header-info">
-        <h1>Mes articles sauvegardés</h1>
-        <p class="subtitle">{{ nombreSauvegardes }} article{{ nombreSauvegardes > 1 ? 's' : '' }} sauvegardé{{ nombreSauvegardes > 1 ? 's' : '' }}</p>
+        <h1>{{ translate.translate('BACKUPS.TITLE') }}</h1>
+        <p class="subtitle">{{ nombreSauvegardes }} {{translate.translate('BACKUPS.ARTICLE')}}{{ nombreSauvegardes > 1 ? 's' : '' }} {{translate.translate('BACKUPS.SAVE_ARTICLE')}}{{ nombreSauvegardes > 1 ? 's' : '' }}</p>
       </div>
       <button 
-        *ngIf="sauvegardes.length > 0"
+        *ngIf="backups.length > 0"
         mat-stroked-button 
         color="warn" 
         class="clear-button"
-        (click)="viderSauvegardes()">
+        (click)="emptyBackups()">
         <mat-icon>delete_sweep</mat-icon>
-        Tout supprimer
+        {{ translate.translate('BACKUPS.CLEAR_ALL') }}
       </button>
     </div>
   </header>
 
-  <!-- État de chargement -->
+  <!-- Loading status -->
   <div *ngIf="isLoading" class="loading-container">
     <mat-spinner diameter="50"></mat-spinner>
-    <p>Chargement de vos sauvegardes...</p>
+    <p>{{ translate.translate('BACKUPS.LOADING') }}</p>
   </div>
 
-  <!-- Liste vide -->
-  <div *ngIf="!isLoading && sauvegardes.length === 0" class="empty-state">
+  <!-- Empty list -->
+  <div *ngIf="!isLoading && backups.length === 0" class="empty-state">
     <mat-icon class="empty-icon">bookmark_border</mat-icon>
-    <h2>Aucun article sauvegardé</h2>
-    <p>Les articles que vous sauvegardez apparaîtront ici.</p>
+    <h2>{{ translate.translate('BACKUPS.EMPTY_TITLE') }}</h2>
+    <p>{{ translate.translate('BACKUPS.EMPTY_TEXT') }}</p>
     <button mat-raised-button color="primary" routerLink="/home">
       <mat-icon>explore</mat-icon>
-      Parcourir les articles
+      {{ translate.translate('BACKUPS.BROWSE') }}
     </button>
   </div>
 
-  <!-- Liste des sauvegardes -->
-  <div *ngIf="!isLoading && sauvegardes.length > 0" class="sauvegardes-grid">
+  <!-- List of backups -->
+  <div *ngIf="!isLoading && backups.length > 0" class="backups-grid">
     <mat-card 
-      *ngFor="let article of sauvegardes" 
-      class="sauvegarde-card"
+      *ngFor="let article of backups" 
+      class="backup-card"
       (click)="ouvrirArticle(article)">
       
-      <!-- Image -->
+      <!-- Picture -->
       <div class="card-image-container">
         <img 
           mat-card-image 
@@ -57,13 +57,13 @@
         <button 
           mat-icon-button 
           class="delete-button"
-          (click)="supprimerSauvegarde(article, $event)"
+          (click)="deleteBackup(article, $event)"
           matTooltip="Supprimer">
           <mat-icon>bookmark_remove</mat-icon>
         </button>
       </div>
 
-      <!-- Contenu -->
+      <!-- Content -->
       <mat-card-header class="card-header">
         <mat-card-title class="card-title">{{ article.title }}</mat-card-title>
         <mat-card-subtitle class="card-subtitle">
@@ -76,8 +76,8 @@
 
       <mat-card-content class="card-content">
         <p class="description">{{ article.description }}</p>
-        <p class="content-preview" *ngIf="article.content">
-          {{ (article.content | stripHtml) | slice:0:120 }}...
+        <p class="content-preview" *ngIf="article.thrilled">
+          {{ (article.thrilled | stripHtml) | slice:0:120 }}...
         </p>
       </mat-card-content>
 
@@ -87,13 +87,13 @@
           color="primary"
           (click)="ouvrirLienExterne(article.url, $event)">
           <mat-icon>open_in_new</mat-icon>
-          Lire l'article
+          {{ translate.translate('BACKUPS.READ') }}
         </button>
         <div class="spacer"></div>
         <button 
           mat-icon-button 
           color="warn"
-          (click)="supprimerSauvegarde(article, $event)">
+          (click)="deleteBackup(article, $event)">
           <mat-icon>delete</mat-icon>
         </button>
       </mat-card-actions>

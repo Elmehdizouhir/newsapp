@@ -1,14 +1,12 @@
-<app-header (countryChanged)="onCountryChanged($event)"
+<app-header 
+  (countryChanged)="onCountryChanged($event)"
   (categoryChanged)="onCategoryChanged($event)"
-  (refreshClicked)="onRefreshClicked()"/>
+  (refreshClicked)="onRefreshClicked()"
+/>
 
+<div *ngIf="translations$ | async as translations" class="home-container">
 
-<!-- home.component.html -->
-<div class="home-container">
-  
-
-
-  <!-- États de chargement -->
+  <!-- Loading state -->
   <div *ngIf="isLoading" class="loading-section">
     <div class="skeleton-cards">
       <mat-card *ngFor="let item of [1,2,3,4,5,6]" class="skeleton-card">
@@ -24,24 +22,25 @@
 
   <!-- Articles -->
   <div *ngIf="!isLoading" class="articles-section">
-    <!-- Message aucun article -->
+
+    <!-- No articles message -->
     <div *ngIf="articles.length === 0" class="no-articles">
       <mat-icon class="no-articles-icon">article</mat-icon>
-      <h3>Aucun article trouvé</h3>
-      <p>Essayez de changer les filtres ou de rafraîchir la page</p>
+      <h3>{{ translate.translate('HOME.NO_ARTICLES') }}</h3>
+      <p>{{ translate.translate('HOME.TRY_REFRESH') }}</p>
     </div>
 
-    <!-- Grille d'articles -->
+    <!-- Articles grid -->
     <app-card 
-        *ngIf="!isLoading"
+        *ngIf="articles.length > 0"
         [articles]="articles"
         (openArticle)="openArticle($event)">
-      </app-card>
+    </app-card>
 
     <!-- Pagination -->
     <div *ngIf="articles.length > 0" class="pagination-section">
       <div class="pagination-info">
-        Page {{ currentPage }} sur {{ getTotalPages() }} • {{ totalResults }} articles
+        {{ translate.translate('HOME.PAGE') }} {{ currentPage }} {{ translate.translate('HOME.OF') }} {{ getTotalPages() }} • {{ totalResults }} {{ translate.translate('HOME.ARTICLES') }}
       </div>
       
       <div class="pagination-controls">
@@ -51,7 +50,7 @@
           [disabled]="!hasPreviousPage() || isLoading"
           class="pagination-btn">
           <mat-icon>chevron_left</mat-icon>
-          Précédent
+          {{ translate.translate('HOME.PREVIOUS') }}
         </button>
         
         <button 
@@ -59,11 +58,10 @@
           (click)="nextPage()" 
           [disabled]="!hasNextPage() || isLoading"
           class="pagination-btn">
-          Suivant
+          {{ translate.translate('HOME.NEXT') }}
           <mat-icon>chevron_right</mat-icon>
         </button>
       </div>
     </div>
   </div>
 </div>
-

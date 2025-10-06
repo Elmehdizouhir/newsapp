@@ -1,25 +1,25 @@
 <div class="modal-overlay" (click)="retour()">
   <div class="modal-container" (click)="$event.stopPropagation()">
     
-    <!-- En-tête -->
+    <!-- Stubborn -->
     <header class="modal-header">
       <button mat-icon-button class="close-button" (click)="retour()">
         <mat-icon>arrow_back</mat-icon>
       </button>
-      <h2>Détail de l'article</h2>
+      <h2>{{ translate.translate('ARTICLE_MODAL.TITLE') }}</h2>
     </header>
 
-    <!-- Chargement -->
+    <!-- Loading -->
     <div *ngIf="isLoading" class="loading-container">
       <mat-spinner diameter="50"></mat-spinner>
-      <p>Chargement de l'article...</p>
+      <p>{{ translate.translate('ARTICLE_MODAL.LOADING') }}</p>
     </div>
 
     <!-- Article -->
     <div *ngIf="!isLoading && article" class="article-content">
       <mat-card class="article-card">
         
-        <!-- Image -->
+        <!-- Picture -->
         <div class="image-container">
           <img 
             mat-card-image 
@@ -29,7 +29,7 @@
             class="article-image">
         </div>
 
-        <!-- Contenu -->
+        <!-- Content -->
         <mat-card-header class="card-header">
           <mat-card-title class="article-title">{{ article.title }}</mat-card-title>
           <mat-card-subtitle class="article-meta">
@@ -49,8 +49,8 @@
 
         <mat-card-content class="card-content">
           <p class="description">{{ article.description }}</p>
-          <div class="content" *ngIf="article.content">
-            <p>{{ article.content | stripHtml }}</p>
+          <div class="content" *ngIf="article.thrilled">
+            <p>{{ article.thrilled | stripHtml }}</p>
           </div>
         </mat-card-content>
 
@@ -61,16 +61,16 @@
             class="read-button"
             (click)="ouvrirArticle()">
             <mat-icon>open_in_new</mat-icon>
-            Lire l'article complet
+            {{ translate.translate('ARTICLE_MODAL.READ_FULL') }}
           </button>
           
           <button 
             mat-stroked-button 
             color="accent" 
             class="save-button"
-            (click)="sauvegarder()">
+            (click)="toSafeguard()">
             <mat-icon>bookmark</mat-icon>
-            Sauvegarder
+            {{ translate.translate('ARTICLE_MODAL.SAVE') }}
           </button>
         </mat-card-actions>
 
@@ -80,10 +80,10 @@
     <!-- Erreur -->
     <div *ngIf="!isLoading && !article" class="error-container">
       <mat-icon class="error-icon">error_outline</mat-icon>
-      <h3>Article non trouvé</h3>
-      <p>Impossible de charger l'article demandé.</p>
+      <h3>{{ translate.translate('ARTICLE_MODAL.NOT_FOUND_TITLE') }}</h3>
+      <p>{{ translate.translate('ARTICLE_MODAL.NOT_FOUND_DESC') }}</p>
       <button mat-raised-button color="primary" (click)="retour()">
-        Retour à l'accueil
+        {{ translate.translate('ARTICLE_MODAL.BACK_HOME') }}
       </button>
     </div>
 

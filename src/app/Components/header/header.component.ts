@@ -11,6 +11,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { AuthService } from '../../services/auth.service';
 import { Subscription } from 'rxjs';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { TranslateService } from '../../services/translate.service';
 
 @Component({
   selector: 'app-header',
@@ -37,56 +38,70 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isMobile = false;
   showMobileMenu = false;
   private breakpointSubscription!: Subscription;
-
+  translations$: any;
+  selectedLanguage: string;
+  private subscription: Subscription | undefined;
+  langueExcute:string='';
   // Événements pour communiquer avec le composant parent
   @Output() countryChanged = new EventEmitter<string>();
   @Output() categoryChanged = new EventEmitter<string>();
   @Output() refreshClicked = new EventEmitter<void>();
 
   countries = [
-    { value: 'ma', label: 'Maroc', flag: '🇲🇦' },
-    { value: 'fr', label: 'France', flag: '🇫🇷' },
-    { value: 'us', label: 'USA', flag: '🇺🇸' },
-    { value: 'gb', label: 'UK', flag: '🇬🇧' },
-    { value: 'de', label: 'Germany', flag: '🇩🇪' },
-    { value: 'jp', label: 'Japan', flag: '🇯🇵' }
-  ];
+  { value: 'ma', labelKey: 'HEADER.COUNTRIES.MA', flag: '🇲🇦' },
+  { value: 'fr', labelKey: 'HEADER.COUNTRIES.FR', flag: '🇫🇷' },
+  { value: 'us', labelKey: 'HEADER.COUNTRIES.US', flag: '🇺🇸' },
+  { value: 'gb', labelKey: 'HEADER.COUNTRIES.GB', flag: '🇬🇧' },
+  { value: 'de', labelKey: 'HEADER.COUNTRIES.DE', flag: '🇩🇪' },
+  { value: 'jp', labelKey: 'HEADER.COUNTRIES.JP', flag: '🇯🇵' }
+];
 
-  categories = [
-    { value: 'general', label: 'Général' },
-    { value: 'business', label: 'Business' },
-    { value: 'technology', label: 'Technologie' },
-    { value: 'sports', label: 'Sports' },
-    { value: 'health', label: 'Santé' },
-    { value: 'science', label: 'Science' },
-    { value: 'entertainment', label: 'Divertissement' }
-  ];
+categories = [
+  { value: 'general', labelKey: 'HEADER.CATEGORIES.GENERAL' },
+  { value: 'business', labelKey: 'HEADER.CATEGORIES.BUSINESS' },
+  { value: 'technology', labelKey: 'HEADER.CATEGORIES.TECHNOLOGY' },
+  { value: 'sports', labelKey: 'HEADER.CATEGORIES.SPORTS' },
+  { value: 'health', labelKey: 'HEADER.CATEGORIES.HEALTH' },
+  { value: 'science', labelKey: 'HEADER.CATEGORIES.SCIENCE' },
+  { value: 'entertainment', labelKey: 'HEADER.CATEGORIES.ENTERTAINMENT' }
+];
+
 
   constructor(
     private authService: AuthService,
     private router: Router,
     private breakpointObserver: BreakpointObserver
-  ) {}
+    ,public translate: TranslateService
+
+  ) {this.selectedLanguage = this.translate.getLanguage();}
 
   ngOnInit() {
+    this.translations$ = this.translate.translations$; // initialise après injection
+     this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
     this.checkAuthentication();
     
-    // Détection du breakpoint mobile
+    // Mobile breakpoint detection
     this.breakpointSubscription = this.breakpointObserver
       .observe([Breakpoints.Handset, Breakpoints.TabletPortrait])
       .subscribe(result => {
         this.isMobile = result.matches;
-        // Fermer le menu mobile quand on passe en desktop
+        // Close the mobile menu when switching to desktop
         if (!this.isMobile) {
           this.showMobileMenu = false;
           document.body.style.overflow = '';
         }
       });
+      this.subscription = this.translations$.subscribe();
   }
-
+  
+  onLanguageChange(lang: string) {
+  this.translate.setLanguage(lang);
+  this.selectedLanguage = lang;
+}
   toggleMobileMenu(): void {
     this.showMobileMenu = !this.showMobileMenu;
-    // Empêcher le scroll du body quand le menu est ouvert
+    // Prevent body scrolling when menu is open
     if (this.showMobileMenu) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -105,8 +120,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   checkScreenSize() {
-    // Cette méthode est maintenant gérée par BreakpointObserver
-    // Mais vous pouvez l'utiliser pour des vérifications supplémentaires
+    // This method is now handled by BreakpointObserver
+    // But you can use it for additional checks
     const isMobile = window.innerWidth <= 768;
     if (isMobile !== this.isMobile) {
       this.isMobile = isMobile;
@@ -118,7 +133,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   checkAuthentication() {
     this.isLoggedIn = this.authService.isLoggedIn();
-    // Vous pouvez récupérer le nom d'utilisateur depuis le service d'authentification
+    // You can retrieve the username from the authentication service
     if (this.isLoggedIn) {
       this.userName = this.authService.getUserName() ;
     }
@@ -164,5 +179,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.breakpointSubscription?.unsubscribe();
     document.body.style.overflow = ''; // Nettoyer
+    if (this.subscription) this.subscription.unsubscribe();
   }
 }

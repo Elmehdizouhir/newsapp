@@ -1,4 +1,4 @@
-<mat-toolbar color="primary" class="header-toolbar">
+<mat-toolbar color="primary" class="header-toolbar" *ngIf="translations$ | async as translations">
   <!-- Section Mobile (Hamburger + Logo) -->
   <div class="mobile-header" *ngIf="isMobile">
     
@@ -11,7 +11,14 @@
     <div class="logo-section" (click)="navigateTo('/home')">
       <span class="logo-text">News Pulse</span>
     </div>
-
+    <mat-select
+        class="mat-select-language"
+        [(value)]="selectedLanguage"
+        (selectionChange)="onLanguageChange($event.value)">
+        <mat-option value="fr">Français</mat-option>
+        <mat-option value="en">English</mat-option>
+      </mat-select>
+      
     <!-- Actions rapides mobile -->
     <div class="mobile-actions">
       <button mat-icon-button (click)="navigateTo('/sauvegarde')" matTooltip="Sauvegardés">
@@ -38,21 +45,21 @@
     <div class="controls-section" *ngIf="isLoggedIn">
       <!-- Sélecteur de Pays -->
       <mat-form-field appearance="outline" class="filter-field">
-        <mat-label>Pays</mat-label>
+        <mat-label>{{ translate.translate('HEADER.COUNTRY') }}</mat-label>
         <mat-select [(value)]="selectedCountry" (selectionChange)="onCountryChange()">
           <mat-option *ngFor="let country of countries" [value]="country.value">
             <span class="flag">{{country.flag}}</span>
-            {{country.label}}
+            {{ translate.translate(country.labelKey) }}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
       <!-- Sélecteur de Catégorie -->
       <mat-form-field appearance="outline" class="filter-field">
-        <mat-label>Catégorie</mat-label>
+        <mat-label>{{ translate.translate('HEADER.CATEGORY') }}</mat-label>
         <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange()">
           <mat-option *ngFor="let category of categories" [value]="category.value">
-            {{category.label}}
+            {{ translate.translate(category.labelKey) }}
           </mat-option>
         </mat-select>
       </mat-form-field>
@@ -60,8 +67,16 @@
       <!-- Bouton Refresh -->
       <button mat-raised-button color="accent" class="refresh-btn" (click)="onRefresh()">
         <mat-icon>refresh</mat-icon>
-        Actualiser
+        {{ translate.translate('HEADER.REFRESH') }}
       </button>
+
+      <mat-select
+        class="mat-select-language"
+        [(value)]="selectedLanguage"
+        (selectionChange)="onLanguageChange($event.value)">
+        <mat-option value="fr">Français</mat-option>
+        <mat-option value="en">English</mat-option>
+      </mat-select>
     </div>
 
     <!-- Navigation Desktop -->
@@ -92,7 +107,7 @@
         (click)="navigateTo('')"
         class="login-btn">
         <mat-icon>login</mat-icon>
-        Connexion
+        {{ translate.translate('HEADER.LOGIN') }}
       </button>
     </div>
   </div>
@@ -103,7 +118,7 @@
     
     <!-- En-tête du menu mobile -->
     <div class="mobile-menu-header">
-      <h3>Navigation</h3>
+      <h3>{{ translate.translate('HEADER.NAVIGATION') }}</h3>
       <button mat-icon-button class="close-btn" (click)="closeMobileMenu()">
         <mat-icon>close</mat-icon>
       </button>
@@ -111,25 +126,25 @@
 
     <!-- Filtres Mobile - CORRIGÉ -->
     <div class="mobile-filters" *ngIf="isLoggedIn">
-      <h4>Filtres</h4>
+      <h4>{{ translate.translate('HEADER.FILTERS') }}</h4>
       
       <!-- Sélecteur de Pays -->
       <mat-form-field appearance="outline" class="mobile-filter-field">
-        <mat-label>Pays</mat-label>
+        <mat-label>{{ translate.translate('HEADER.COUNTRY') }}</mat-label>
         <mat-select [(value)]="selectedCountry" (selectionChange)="onCountryChange()">
           <mat-option *ngFor="let country of countries" [value]="country.value">
             <span class="flag">{{country.flag}}</span>
-            {{country.label}}
+            {{ translate.translate(country.labelKey) }}
           </mat-option>
         </mat-select>
       </mat-form-field>
 
       <!-- Sélecteur de Catégorie -->
       <mat-form-field appearance="outline" class="mobile-filter-field">
-        <mat-label>Catégorie</mat-label>
+        <mat-label>{{ translate.translate('HEADER.CATEGORY') }}</mat-label>
         <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange()">
           <mat-option *ngFor="let category of categories" [value]="category.value">
-            {{category.label}}
+            {{ translate.translate(category.labelKey) }}
           </mat-option>
         </mat-select>
       </mat-form-field>
@@ -137,7 +152,7 @@
       <!-- Bouton Refresh -->
       <button mat-raised-button color="accent" class="mobile-refresh-btn" (click)="onRefresh()">
         <mat-icon>refresh</mat-icon>
-        Actualiser
+        {{ translate.translate('HEADER.REFRESH') }}
       </button>
     </div>
 
@@ -147,7 +162,7 @@
       
       <button mat-button class="mobile-nav-item" (click)="navigateTo('/everything')">
         <mat-icon>search</mat-icon>
-        <span>Recherche avancée</span>
+        <span>{{ translate.translate('HEADER.ADVANCED_SEARCH') }}</span>
       </button>
       
       
@@ -160,14 +175,14 @@
         </div>
         <button mat-button class="mobile-nav-item logout-btn" (click)="onLogout()">
           <mat-icon>logout</mat-icon>
-          <span>Déconnexion</span>
+          <span>{{ translate.translate('HEADER.LOGOUT') }}</span>
         </button>
       </div>
 
       <!-- Connexion mobile -->
       <button *ngIf="!isLoggedIn" mat-raised-button color="accent" class="mobile-login-btn" (click)="navigateTo('')">
         <mat-icon>login</mat-icon>
-        Se connecter
+        {{ translate.translate('HEADER.LOGIN') }}
       </button>
     </nav>
   </div>
@@ -182,7 +197,7 @@
     <mat-divider></mat-divider>
     <button mat-menu-item (click)="onLogout()" class="logout-btn">
       <mat-icon>logout</mat-icon>
-      <span>Déconnexion</span>
+      <span>{{ translate.translate('HEADER.LOGOUT') }}</span>
     </button>
   </mat-menu>
 </mat-toolbar>

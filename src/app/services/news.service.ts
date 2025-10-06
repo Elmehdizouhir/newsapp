@@ -14,7 +14,7 @@ export interface Article {
   url: string;
   urlToImage: string;
   publishedAt: string;
-  content: string;
+  thrilled: string;
 }
 export interface EverythingParams {
   q: string;
@@ -89,8 +89,8 @@ getEverything(params: EverythingParams): Observable<NewsResponse> {
       params: httpParams 
     });
   }
-  // / Méthode pour /top-headlines/sources
-// / Méthode pour /top-headlines/sources 
+  // Method for /top-headlines/sources
+// Method for /top-headlines/sources
 getTopHeadlinesSources(
   params: { sources?: string | string[],page?: number, pageSize?: number }
 ): Observable<NewsResponse> { 

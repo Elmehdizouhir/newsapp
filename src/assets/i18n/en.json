@@ -1,0 +1,104 @@
+{
+  "LOGIN": {
+    "TITLE": "Login",
+    "DESCRIPTION": "Enter your API key to fetch news.",
+    "KEY_LABEL": "Key",
+    "BUTTON": "Connect"
+  },
+  "HOME": {
+    "NO_ARTICLES": "No articles found",
+    "TRY_REFRESH": "Try changing the filters or refreshing the page",
+    "PAGE": "Page",
+    "OF": "of",
+    "ARTICLES": "articles",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next"
+  }
+  ,"HEADER": {
+    "NAVIGATION": "Navigation",
+    "COUNTRY": "Country",
+    "CATEGORY": "Category",
+    "REFRESH": "Refresh",
+    "ADVANCED_SEARCH": "Advanced Search",
+    "SAVED_ARTICLES": "Saved Articles",
+    "PROFILE": "My Profile",
+    "LOGIN": "Login",
+    "LOGOUT": "Logout",
+    "COUNTRIES": {
+      "MA": "Morocco",
+      "FR": "France",
+      "US": "United States",
+      "GB": "United Kingdom",
+      "DE": "Germany",
+      "JP": "Japan"
+    },
+    "CATEGORIES": {
+      "GENERAL": "General",
+      "BUSINESS": "Business",
+      "TECHNOLOGY": "Technology",
+      "SPORTS": "Sports",
+      "HEALTH": "Health",
+      "SCIENCE": "Science",
+      "ENTERTAINMENT": "Entertainment"
+    }
+  }
+  ,
+ 
+  "CARD": {
+    "READ_ARTICLE": "Read Article",
+    "SAVE_ARTICLE": "Save"
+  
+    }
+    ,
+    "BACKUPS": {
+    "TITLE": "My Saved Articles",
+    "SUBTITLE_SINGLE": "1 saved article",
+    "SUBTITLE_MULTIPLE": "{count} saved articles",
+    "CLEAR_ALL": "Delete All",
+    "LOADING": "Loading your saved articles...",
+    "EMPTY_TITLE": "No saved articles",
+    "EMPTY_TEXT": "Articles you save will appear here.",
+    "BROWSE": "Browse Articles",
+    "READ": "Read Article",
+    "DELETE": "Delete",
+    "REMOVE_TOOLTIP": "Remove",
+    "SOURCE": "Source",
+    "DATE": "Date",
+    "ARTICLE": "article",
+    "SAVE_ARTICLE": "Save"
+  }
+  ,
+  "EVERYTHING": {
+    "TITLE": "Article Search",
+    "SUBTITLE": "Find specific articles using advanced criteria",
+    "SEARCH_PLACEHOLDER": "Search for articles...",
+    "SEARCH_EXAMPLE": "e.g. Bitcoin, AI, politics...",
+    "SEARCH_BUTTON": "Search",
+    "FROM": "From",
+    "TO": "To",
+    "LANGUAGE": "Language",
+    "SOURCES": "Sources",
+    "SORT_BY": "Sort by",
+    "CLEAR_FILTERS": "Clear filters",
+    "RESULTS_FOUND": "result(s) found",
+    "FOR": "for",
+    "NO_RESULTS": "No results found",
+    "TRY_MODIFY": "Try adjusting your search criteria",
+    "NEW_SEARCH": "New search",
+    "PAGE": "Page",
+    "OF": "of",
+    "TOTAL_ARTICLES": "articles in total",
+    "PREVIOUS": "Previous",
+    "NEXT": "Next"
+  }
+  ,
+  "ARTICLE_MODAL": {
+    "TITLE": "Article Details",
+    "LOADING": "Loading the article...",
+    "READ_FULL": "Read Full Article",
+    "SAVE": "Save",
+    "NOT_FOUND_TITLE": "Article Not Found",
+    "NOT_FOUND_DESC": "Unable to load the requested article.",
+    "BACK_HOME": "Back to Home"
+  }
+}

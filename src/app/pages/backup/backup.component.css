@@ -1,10 +1,10 @@
-.sauvegardes-container {
+.backups-container {
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   padding: 20px;
 }
 
-.sauvegardes-header {
+.backups-header {
   background: white;
   border-radius: 16px;
   padding: 24px;
@@ -96,14 +96,14 @@
   }
 }
 
-.sauvegardes-grid {
+.backups-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 24px;
   padding: 0;
 }
 
-.sauvegarde-card {
+.backup-card {
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -236,11 +236,11 @@
 
 /* // Responsive */
 @media (max-width: 768px) {
-  .sauvegardes-container {
+  .backups-container {
     padding: 12px;
   }
   
-  .sauvegardes-header {
+  .backups-header {
     padding: 16px;
     
     .header-content {
@@ -256,12 +256,12 @@
     }
   }
   
-  .sauvegardes-grid {
+  .backups-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   
-  .sauvegarde-card {
+  .backup-card {
     .card-image-container {
       height: 160px;
     }
@@ -292,11 +292,11 @@
   }
 }
 
-.sauvegarde-card {
+.backup-card {
   animation: fadeInUp 0.5s ease-out;
 }
 
-/* // Styles pour les snackbars */
+/* // Styles for snack bars */
 ::ng-deep .success-snackbar {
   background: #4caf50;
   color: white;

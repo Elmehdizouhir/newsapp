@@ -6,6 +6,8 @@ import { MatCardModule } from '@angular/material/card';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { TranslateService } from '../../services/translate.service';
+import { Subscription } from 'rxjs';
 
 
 @Component({
@@ -18,9 +20,17 @@ import { AuthService } from '../../services/auth.service';
 export class LoginComponent {
 apiKey: string = '';
 isLoading: boolean = false;
-
-  constructor(private auth: AuthService, private router: Router) {}
-
+langueExcute:string='';
+translations$: any;
+private subscription: Subscription | undefined;
+  constructor(private auth: AuthService, private router: Router,public translate: TranslateService) {}
+  ngOnInit() {
+    // Optional: Load default items on load
+    this.translations$ = this.translate.translations$; // initialise après injection
+    this.langueExcute = this.translate.getLanguage()
+  this.translate.setLanguage(this.langueExcute);
+  this.subscription = this.translations$.subscribe();
+  }
   onLogin() {
     if (!this.apiKey.trim()) {
       alert('Veuillez saisir une clé API');

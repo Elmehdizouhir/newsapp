@@ -1,10 +1,10 @@
 <app-header />
 
 <!-- everything.component.html -->
-<div class="everything-container">
+<div class="everything-container" *ngIf="translations$ | async as translations">
   <div class="search-header">
-    <h1>Recherche d'articles</h1>
-    <p>Trouvez des articles spécifiques avec des critères de recherche avancés</p>
+    <h1>{{ translate.translate('EVERYTHING.TITLE') }}</h1>
+    <p>{{ translate.translate('EVERYTHING.SUBTITLE') }}</p>
   </div>
 
   <!-- Barre de recherche et filtres -->
@@ -14,12 +14,12 @@
         <!-- Barre de recherche principale -->
         <div class="search-bar">
           <mat-form-field appearance="outline" class="search-field">
-            <mat-label>Rechercher des articles...</mat-label>
+            <mat-label>{{ translate.translate('EVERYTHING.SEARCH_PLACEHOLDER') }}</mat-label>
             <input 
               matInput 
               [(ngModel)]="searchQuery" 
               (keyup.enter)="onSearch()"
-              placeholder="Ex: Bitcoin, IA, politique...">
+              placeholder="translate.translate('EVERYTHING.SEARCH_EXAMPLE')">
             <mat-icon matSuffix>search</mat-icon>
           </mat-form-field>
           
@@ -30,7 +30,7 @@
             class="search-btn"
             [disabled]="!searchQuery.trim() && selectedSource.length === 0">
             <mat-icon>search</mat-icon>
-            Rechercher
+            {{ translate.translate('EVERYTHING.SEARCH_BUTTON') }}
           </button>
         </div>
 
@@ -39,7 +39,7 @@
           <div class="filter-row">
             <!-- Dates -->
             <mat-form-field appearance="outline" class="filter-field">
-              <mat-label>Du</mat-label>
+              <mat-label>{{ translate.translate('EVERYTHING.FROM') }}</mat-label>
               <input 
                 matInput 
                 [matDatepicker]="fromPicker" 
@@ -50,7 +50,7 @@
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="filter-field">
-              <mat-label>Au</mat-label>
+              <mat-label>{{ translate.translate('EVERYTHING.TO') }}</mat-label>
               <input 
                 matInput 
                 [matDatepicker]="toPicker" 
@@ -62,7 +62,7 @@
 
             <!-- Langue -->
             <mat-form-field appearance="outline" class="filter-field">
-              <mat-label>Langue</mat-label>
+              <mat-label>{{ translate.translate('EVERYTHING.LANGUAGE') }}</mat-label>
               <mat-select [(ngModel)]="selectedLanguage">
                 <mat-option *ngFor="let lang of languages" [value]="lang.value">
                   {{ lang.label }}
@@ -71,7 +71,7 @@
             </mat-form-field>
             <!-- source -->
             <mat-form-field appearance="outline">
-              <mat-label>Sources</mat-label>
+              <mat-label>{{ translate.translate('EVERYTHING.SOURCES') }}</mat-label>
               <mat-select [(ngModel)]="selectedSource" multiple>
                 <mat-option *ngFor="let s of sources" [value]="s.id">
                   {{ s.name }}
@@ -83,7 +83,7 @@
 
             <!-- Tri -->
             <mat-form-field appearance="outline" class="filter-field">
-              <mat-label>Trier par</mat-label>
+              <mat-label>{{ translate.translate('EVERYTHING.SORT_BY') }}</mat-label>
               <mat-select [(ngModel)]="selectedSortBy">
                 <mat-option *ngFor="let sort of sortOptions" [value]="sort.value">
                   {{ sort.label }}
@@ -98,7 +98,7 @@
               (click)="onClearFilters()"
               class="clear-btn">
               <mat-icon>clear</mat-icon>
-              Effacer les filtres
+              {{ translate.translate('EVERYTHING.CLEAR_FILTERS') }}
             </button>
           </div>
         </div>
@@ -112,8 +112,8 @@
     <div *ngIf="hasSearched && !isLoading" class="results-info">
       <div class="results-count">
         <mat-icon>find_in_page</mat-icon>
-        <span>{{ totalResults }} résultat(s) trouvé(s)</span>
-        <span *ngIf="searchQuery" class="search-query">pour "{{ searchQuery }}"</span>
+        <span>{{ totalResults }} {{ translate.translate('EVERYTHING.RESULTS_FOUND') }}</span>
+        <span *ngIf="searchQuery" class="search-query">{{ translate.translate('EVERYTHING.FOR') }} "{{ searchQuery }}"</span>
       </div>
       <div *ngIf="sourceChips.length > 0">
         <mat-chip-list>
@@ -153,18 +153,20 @@
     <!-- Message aucun résultat -->
     <div *ngIf="!isLoading && hasSearched && articles.length === 0" class="no-results">
       <mat-icon class="no-results-icon">search_off</mat-icon>
-      <h3>Aucun résultat trouvé</h3>
-      <p>Essayez de modifier vos critères de recherche</p>
+      <h3>{{ translate.translate('EVERYTHING.NO_RESULTS') }}</h3>
+      <p>{{ translate.translate('EVERYTHING.TRY_MODIFY') }}</p>
       <button mat-raised-button color="primary" (click)="onClearFilters()">
         <mat-icon>refresh</mat-icon>
-        Nouvelle recherche
+        {{ translate.translate('EVERYTHING.NEW_SEARCH') }}
       </button>
     </div>
 
     <!-- Pagination -->
     <div *ngIf="articles.length > 0 && !isLoading" class="pagination-section">
       <div class="pagination-info">
-        Page {{ currentPage }} sur {{ getTotalPages() }} • {{ totalResults }} articles au total
+        {{ translate.translate('EVERYTHING.PAGE') }}
+         {{ currentPage }} {{ translate.translate('EVERYTHING.OF') }}
+          {{ getTotalPages() }} • {{ totalResults }} {{ translate.translate('EVERYTHING.TOTAL_ARTICLES') }}
       </div>
       
       <div class="pagination-controls">
@@ -174,7 +176,7 @@
           [disabled]="!hasPreviousPage() || isLoading"
           class="pagination-btn">
           <mat-icon>chevron_left</mat-icon>
-          Précédent
+          {{ translate.translate('EVERYTHING.PREVIOUS') }}
         </button>
         
         <button 
@@ -182,7 +184,7 @@
           (click)="nextPage()" 
           [disabled]="!hasNextPage() || isLoading"
           class="pagination-btn">
-          Suivant
+          {{ translate.translate('EVERYTHING.NEXT') }}
           <mat-icon>chevron_right</mat-icon>
         </button>
       </div>

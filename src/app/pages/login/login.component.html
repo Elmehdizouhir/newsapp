@@ -1,15 +1,15 @@
 <div class="login-container">
       <mat-card>
-        <mat-card-title>lOGIN</mat-card-title>
-        <p>Saisissez votre clé API pour récupérer les actualités.</p>
+        <mat-card-title>{{ translate.translate('LOGIN.TITLE') }}</mat-card-title>
+        <p>{{ translate.translate('LOGIN.DESCRIPTION') }}</p>
         <mat-card-content>
           <form (ngSubmit)="onLogin()">
             <mat-form-field appearance="outline" class="full-width">
-              <mat-label>Key</mat-label>
+              <mat-label>{{ translate.translate('LOGIN.KEY_LABEL') }}</mat-label>
               <input matInput [(ngModel)]="apiKey" name="apiKey" required>
             </mat-form-field>
             <button mat-raised-button color="primary" type="submit">
-              Se connecter
+              {{ translate.translate('LOGIN.BUTTON') }}
             </button>
           </form>
         </mat-card-content>

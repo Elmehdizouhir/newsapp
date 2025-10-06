@@ -1,0 +1,102 @@
+{
+  "LOGIN": {
+    "TITLE": "Connecter",
+    "DESCRIPTION": "Saisissez votre clé API pour récupérer les actualités.",
+    "KEY_LABEL": "Clé",
+    "BUTTON": "Se connecter"
+  },
+  "HOME": {
+    "NO_ARTICLES": "Aucun article trouvé",
+    "TRY_REFRESH": "Essayez de changer les filtres ou de rafraîchir la page",
+    "PAGE": "Page",
+    "OF": "de",
+    "ARTICLES": "articles",
+    "PREVIOUS": "Précédent",
+    "NEXT": "Suivant"
+  },
+  "HEADER": {
+    "NAVIGATION": "Navigation",
+    "COUNTRY": "Pays",
+    "CATEGORY": "Catégorie",
+    "REFRESH": "Actualiser",
+    "ADVANCED_SEARCH": "Recherche avancée",
+    "SAVED_ARTICLES": "Articles sauvegardés",
+    "PROFILE": "Mon profil",
+    "LOGIN": "Connexion",
+    "LOGOUT": "Déconnexion",
+    "COUNTRIES": {
+      "MA": "Maroc",
+      "FR": "France",
+      "US": "États-Unis",
+      "GB": "Royaume-Uni",
+      "DE": "Allemagne",
+      "JP": "Japon"
+    },
+    "CATEGORIES": {
+      "GENERAL": "Général",
+      "BUSINESS": "Affaires",
+      "TECHNOLOGY": "Technologie",
+      "SPORTS": "Sports",
+      "HEALTH": "Santé",
+      "SCIENCE": "Science",
+      "ENTERTAINMENT": "Divertissement"
+    }
+  }
+  ,
+  "CARD": {
+    "READ_ARTICLE": "Lire l'article",
+    "SAVE_ARTICLE": "Sauvegarder"
+  }
+  ,
+  "BACKUPS": {
+    "TITLE": "Mes articles sauvegardés",
+    "SUBTITLE_SINGLE": "1 article sauvegardé",
+    "SUBTITLE_MULTIPLE": "{count} articles sauvegardés",
+    "CLEAR_ALL": "Tout supprimer",
+    "LOADING": "Chargement de vos sauvegardes...",
+    "EMPTY_TITLE": "Aucun article sauvegardé",
+    "EMPTY_TEXT": "Les articles que vous sauvegardez apparaîtront ici.",
+    "BROWSE": "Parcourir les articles",
+    "READ": "Lire l'article",
+    "DELETE": "Supprimer",
+    "REMOVE_TOOLTIP": "Supprimer",
+    "SOURCE": "Source",
+    "DATE": "Date",
+    "ARTICLE": "article",
+    "SAVE_ARTICLE": "Sauvegarder"
+  }
+  ,
+  "EVERYTHING": {
+    "TITLE": "Recherche d'articles",
+    "SUBTITLE": "Trouvez des articles spécifiques avec des critères avancés",
+    "SEARCH_PLACEHOLDER": "Rechercher des articles...",
+    "SEARCH_EXAMPLE": "Ex: Bitcoin, IA, politique...",
+    "SEARCH_BUTTON": "Rechercher",
+    "FROM": "Du",
+    "TO": "Au",
+    "LANGUAGE": "Langue",
+    "SOURCES": "Sources",
+    "SORT_BY": "Trier par",
+    "CLEAR_FILTERS": "Effacer les filtres",
+    "RESULTS_FOUND": "résultat(s) trouvé(s)",
+    "FOR": "pour",
+    "NO_RESULTS": "Aucun résultat trouvé",
+    "TRY_MODIFY": "Essayez de modifier vos critères de recherche",
+    "NEW_SEARCH": "Nouvelle recherche",
+    "PAGE": "Page",
+    "OF": "sur",
+    "TOTAL_ARTICLES": "articles au total",
+    "PREVIOUS": "Précédent",
+    "NEXT": "Suivant"
+  }
+  ,
+  "ARTICLE_MODAL": {
+    "TITLE": "Détail de l'article",
+    "LOADING": "Chargement de l'article...",
+    "READ_FULL": "Lire l'article complet",
+    "SAVE": "Sauvegarder",
+    "NOT_FOUND_TITLE": "Article non trouvé",
+    "NOT_FOUND_DESC": "Impossible de charger l'article demandé.",
+    "BACK_HOME": "Retour à l'accueil"
+  }
+}
