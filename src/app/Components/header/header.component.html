@@ -1,0 +1,188 @@
+<mat-toolbar color="primary" class="header-toolbar">
+  <!-- Section Mobile (Hamburger + Logo) -->
+  <div class="mobile-header" *ngIf="isMobile">
+    
+    <!-- Bouton Menu Hamburger -->
+    <button mat-icon-button class="hamburger-btn" (click)="toggleMobileMenu()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <!-- Logo -->
+    <div class="logo-section" (click)="navigateTo('/home')">
+      <span class="logo-text">News Pulse</span>
+    </div>
+
+    <!-- Actions rapides mobile -->
+    <div class="mobile-actions">
+      <button mat-icon-button (click)="navigateTo('/sauvegarde')" matTooltip="Sauvegardés">
+        <mat-icon>bookmark</mat-icon>
+      </button>
+      <button mat-icon-button *ngIf="isLoggedIn" [matMenuTriggerFor]="userMenu" matTooltip="Profil">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Section Desktop -->
+  <div class="desktop-header" *ngIf="!isMobile">
+    
+    <!-- Logo et Titre -->
+    <div class="logo-section" (click)="navigateTo('/home')">
+      <span class="logo-text">News Pulse</span>
+    </div>
+
+    <span class="spacer"></span>
+
+    <!-- Contrôles de Filtrage -->
+    <div class="controls-section" *ngIf="isLoggedIn">
+      <!-- Sélecteur de Pays -->
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Pays</mat-label>
+        <mat-select [(value)]="selectedCountry" (selectionChange)="onCountryChange()">
+          <mat-option *ngFor="let country of countries" [value]="country.value">
+            <span class="flag">{{country.flag}}</span>
+            {{country.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Sélecteur de Catégorie -->
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Catégorie</mat-label>
+        <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange()">
+          <mat-option *ngFor="let category of categories" [value]="category.value">
+            {{category.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Bouton Refresh -->
+      <button mat-raised-button color="accent" class="refresh-btn" (click)="onRefresh()">
+        <mat-icon>refresh</mat-icon>
+        Actualiser
+      </button>
+    </div>
+
+    <!-- Navigation Desktop -->
+    <div class="nav-section">
+      <button mat-icon-button (click)="navigateTo('/everything')" class="nav-btn" matTooltip="Recherche avancée">
+        <mat-icon>search</mat-icon>
+      </button>
+      
+      <button mat-icon-button (click)="navigateTo('/sauvegarde')" class="nav-btn" matTooltip="Articles sauvegardés">
+        <mat-icon>bookmark</mat-icon>
+      </button>
+
+      <!-- Profil Utilisateur -->
+      <button 
+        *ngIf="isLoggedIn"
+        mat-icon-button 
+        [matMenuTriggerFor]="userMenu" 
+        class="profile-btn"
+        matTooltip="Mon profil">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+
+      <!-- Bouton Login si non connecté -->
+      <button 
+        *ngIf="!isLoggedIn"
+        mat-raised-button 
+        color="accent" 
+        (click)="navigateTo('')"
+        class="login-btn">
+        <mat-icon>login</mat-icon>
+        Connexion
+      </button>
+    </div>
+  </div>
+
+  <!-- Menu Mobile -->
+<div class="mobile-menu-overlay" *ngIf="showMobileMenu && isMobile" (click)="closeMobileMenu()">
+  <div class="mobile-menu-content" (click)="$event.stopPropagation()">
+    
+    <!-- En-tête du menu mobile -->
+    <div class="mobile-menu-header">
+      <h3>Navigation</h3>
+      <button mat-icon-button class="close-btn" (click)="closeMobileMenu()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Filtres Mobile - CORRIGÉ -->
+    <div class="mobile-filters" *ngIf="isLoggedIn">
+      <h4>Filtres</h4>
+      
+      <!-- Sélecteur de Pays -->
+      <mat-form-field appearance="outline" class="mobile-filter-field">
+        <mat-label>Pays</mat-label>
+        <mat-select [(value)]="selectedCountry" (selectionChange)="onCountryChange()">
+          <mat-option *ngFor="let country of countries" [value]="country.value">
+            <span class="flag">{{country.flag}}</span>
+            {{country.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Sélecteur de Catégorie -->
+      <mat-form-field appearance="outline" class="mobile-filter-field">
+        <mat-label>Catégorie</mat-label>
+        <mat-select [(value)]="selectedCategory" (selectionChange)="onCategoryChange()">
+          <mat-option *ngFor="let category of categories" [value]="category.value">
+            {{category.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Bouton Refresh -->
+      <button mat-raised-button color="accent" class="mobile-refresh-btn" (click)="onRefresh()">
+        <mat-icon>refresh</mat-icon>
+        Actualiser
+      </button>
+    </div>
+
+    <!-- Navigation Mobile -->
+    <nav class="mobile-nav">
+      
+      
+      <button mat-button class="mobile-nav-item" (click)="navigateTo('/everything')">
+        <mat-icon>search</mat-icon>
+        <span>Recherche avancée</span>
+      </button>
+      
+      
+
+      <!-- Section utilisateur mobile -->
+      <div class="mobile-user-section" *ngIf="isLoggedIn">
+        <div class="mobile-user-info">
+          <mat-icon>person</mat-icon>
+          <span>{{ userName }}</span>
+        </div>
+        <button mat-button class="mobile-nav-item logout-btn" (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+
+      <!-- Connexion mobile -->
+      <button *ngIf="!isLoggedIn" mat-raised-button color="accent" class="mobile-login-btn" (click)="navigateTo('')">
+        <mat-icon>login</mat-icon>
+        Se connecter
+      </button>
+    </nav>
+  </div>
+</div>
+
+  <!-- Menu Utilisateur (commun) -->
+  <mat-menu #userMenu="matMenu" class="user-menu">
+    <div class="user-info">
+      <mat-icon>person</mat-icon>
+      <span class="user-name">{{ userName }}</span>
+    </div>
+    <mat-divider></mat-divider>
+    <button mat-menu-item (click)="onLogout()" class="logout-btn">
+      <mat-icon>logout</mat-icon>
+      <span>Déconnexion</span>
+    </button>
+  </mat-menu>
+</mat-toolbar>

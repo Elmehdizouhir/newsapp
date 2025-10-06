@@ -1,0 +1,91 @@
+<div class="modal-overlay" (click)="retour()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- En-tête -->
+    <header class="modal-header">
+      <button mat-icon-button class="close-button" (click)="retour()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h2>Détail de l'article</h2>
+    </header>
+
+    <!-- Chargement -->
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Chargement de l'article...</p>
+    </div>
+
+    <!-- Article -->
+    <div *ngIf="!isLoading && article" class="article-content">
+      <mat-card class="article-card">
+        
+        <!-- Image -->
+        <div class="image-container">
+          <img 
+            mat-card-image 
+            [src]="article.urlToImage || '/assets/images/news-placeholder.jpg'" 
+            [alt]="article.title"
+            (error)="onImageError($event)"
+            class="article-image">
+        </div>
+
+        <!-- Contenu -->
+        <mat-card-header class="card-header">
+          <mat-card-title class="article-title">{{ article.title }}</mat-card-title>
+          <mat-card-subtitle class="article-meta">
+            <div class="meta-info">
+              <span class="author" *ngIf="article.author">
+                {{ article.author }}
+              </span>
+              <span class="source">
+                {{ article.source?.name }}
+              </span>
+              <span class="date">
+                {{ article.publishedAt | date:'medium' }}
+              </span>
+            </div>
+          </mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content class="card-content">
+          <p class="description">{{ article.description }}</p>
+          <div class="content" *ngIf="article.content">
+            <p>{{ article.content | stripHtml }}</p>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions class="card-actions">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            class="read-button"
+            (click)="ouvrirArticle()">
+            <mat-icon>open_in_new</mat-icon>
+            Lire l'article complet
+          </button>
+          
+          <button 
+            mat-stroked-button 
+            color="accent" 
+            class="save-button"
+            (click)="sauvegarder()">
+            <mat-icon>bookmark</mat-icon>
+            Sauvegarder
+          </button>
+        </mat-card-actions>
+
+      </mat-card>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="!isLoading && !article" class="error-container">
+      <mat-icon class="error-icon">error_outline</mat-icon>
+      <h3>Article non trouvé</h3>
+      <p>Impossible de charger l'article demandé.</p>
+      <button mat-raised-button color="primary" (click)="retour()">
+        Retour à l'accueil
+      </button>
+    </div>
+
+  </div>
+</div>

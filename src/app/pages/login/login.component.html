@@ -1,0 +1,17 @@
+<div class="login-container">
+      <mat-card>
+        <mat-card-title>lOGIN</mat-card-title>
+        <p>Saisissez votre clé API pour récupérer les actualités.</p>
+        <mat-card-content>
+          <form (ngSubmit)="onLogin()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Key</mat-label>
+              <input matInput [(ngModel)]="apiKey" name="apiKey" required>
+            </mat-form-field>
+            <button mat-raised-button color="primary" type="submit">
+              Se connecter
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>

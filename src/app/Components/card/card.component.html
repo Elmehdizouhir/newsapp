@@ -1,0 +1,44 @@
+<div *ngIf="articles.length > 0" class="articles-grid">
+      <mat-card 
+        *ngFor="let article of articles" 
+        class="article-card" 
+        >
+        
+        <div class="card-image">
+          <img 
+            *ngIf="article.urlToImage" 
+            [src]="article.urlToImage" 
+            [alt]="article.title">
+          <div *ngIf="!article.urlToImage" class="no-image">
+            <mat-icon>image</mat-icon>
+          </div>
+        </div>
+        
+        <mat-card-content class="card-content">
+          <div class="article-source">{{ article.source.name }}</div>
+          <h3 class="article-title">{{ article.title }}</h3>
+          <p class="article-description">{{ article.description }}</p>
+          <div class="article-date">{{ formatDate(article.publishedAt) }}</div>
+        </mat-card-content>
+        
+        <mat-card-actions>
+        <!-- Lien vers modal/page dédiée -->
+        <button mat-button color="primary" 
+                (click)="openModal(article)">
+          <mat-icon>open_in_new</mat-icon>
+          Lire l'article
+        </button>
+
+
+        <!-- Sauvegarde locale -->
+        <button mat-button color="accent" (click)="sauvegarder(article)">
+          <mat-icon>bookmark</mat-icon>
+          Sauvegarder
+        </button>
+      </mat-card-actions>
+
+        
+      </mat-card> 
+    </div>
+
+    

@@ -1,0 +1,69 @@
+<app-header (countryChanged)="onCountryChanged($event)"
+  (categoryChanged)="onCategoryChanged($event)"
+  (refreshClicked)="onRefreshClicked()"/>
+
+
+<!-- home.component.html -->
+<div class="home-container">
+  
+
+
+  <!-- États de chargement -->
+  <div *ngIf="isLoading" class="loading-section">
+    <div class="skeleton-cards">
+      <mat-card *ngFor="let item of [1,2,3,4,5,6]" class="skeleton-card">
+        <div class="skeleton-image"></div>
+        <mat-card-content>
+          <div class="skeleton-line short"></div>
+          <div class="skeleton-line medium"></div>
+          <div class="skeleton-line long"></div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Articles -->
+  <div *ngIf="!isLoading" class="articles-section">
+    <!-- Message aucun article -->
+    <div *ngIf="articles.length === 0" class="no-articles">
+      <mat-icon class="no-articles-icon">article</mat-icon>
+      <h3>Aucun article trouvé</h3>
+      <p>Essayez de changer les filtres ou de rafraîchir la page</p>
+    </div>
+
+    <!-- Grille d'articles -->
+    <app-card 
+        *ngIf="!isLoading"
+        [articles]="articles"
+        (openArticle)="openArticle($event)">
+      </app-card>
+
+    <!-- Pagination -->
+    <div *ngIf="articles.length > 0" class="pagination-section">
+      <div class="pagination-info">
+        Page {{ currentPage }} sur {{ getTotalPages() }} • {{ totalResults }} articles
+      </div>
+      
+      <div class="pagination-controls">
+        <button 
+          mat-raised-button 
+          (click)="previousPage()" 
+          [disabled]="!hasPreviousPage() || isLoading"
+          class="pagination-btn">
+          <mat-icon>chevron_left</mat-icon>
+          Précédent
+        </button>
+        
+        <button 
+          mat-raised-button 
+          (click)="nextPage()" 
+          [disabled]="!hasNextPage() || isLoading"
+          class="pagination-btn">
+          Suivant
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+

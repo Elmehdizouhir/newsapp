@@ -1,0 +1,191 @@
+<app-header />
+
+<!-- everything.component.html -->
+<div class="everything-container">
+  <div class="search-header">
+    <h1>Recherche d'articles</h1>
+    <p>Trouvez des articles spécifiques avec des critères de recherche avancés</p>
+  </div>
+
+  <!-- Barre de recherche et filtres -->
+  <div class="search-filters">
+    <mat-card class="filters-card">
+      <mat-card-content>
+        <!-- Barre de recherche principale -->
+        <div class="search-bar">
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Rechercher des articles...</mat-label>
+            <input 
+              matInput 
+              [(ngModel)]="searchQuery" 
+              (keyup.enter)="onSearch()"
+              placeholder="Ex: Bitcoin, IA, politique...">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+          
+          <button 
+            mat-raised-button 
+            color="primary" 
+            (click)="onSearch()"
+            class="search-btn"
+            [disabled]="!searchQuery.trim() && selectedSource.length === 0">
+            <mat-icon>search</mat-icon>
+            Rechercher
+          </button>
+        </div>
+
+        <!-- Filtres avancés -->
+        <div class="advanced-filters">
+          <div class="filter-row">
+            <!-- Dates -->
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Du</mat-label>
+              <input 
+                matInput 
+                [matDatepicker]="fromPicker" 
+                [(ngModel)]="fromDate"
+                [max]="maxFromDate">
+              <mat-datepicker-toggle matSuffix [for]="fromPicker"></mat-datepicker-toggle>
+              <mat-datepicker #fromPicker></mat-datepicker>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Au</mat-label>
+              <input 
+                matInput 
+                [matDatepicker]="toPicker" 
+                [(ngModel)]="toDate"
+                [min]="minToDate">
+              <mat-datepicker-toggle matSuffix [for]="toPicker"></mat-datepicker-toggle>
+              <mat-datepicker #toPicker></mat-datepicker>
+            </mat-form-field>
+
+            <!-- Langue -->
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Langue</mat-label>
+              <mat-select [(ngModel)]="selectedLanguage">
+                <mat-option *ngFor="let lang of languages" [value]="lang.value">
+                  {{ lang.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+            <!-- source -->
+            <mat-form-field appearance="outline">
+              <mat-label>Sources</mat-label>
+              <mat-select [(ngModel)]="selectedSource" multiple>
+                <mat-option *ngFor="let s of sources" [value]="s.id">
+                  {{ s.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+    
+
+
+            <!-- Tri -->
+            <mat-form-field appearance="outline" class="filter-field">
+              <mat-label>Trier par</mat-label>
+              <mat-select [(ngModel)]="selectedSortBy">
+                <mat-option *ngFor="let sort of sortOptions" [value]="sort.value">
+                  {{ sort.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-actions">
+            <button 
+              mat-button 
+              (click)="onClearFilters()"
+              class="clear-btn">
+              <mat-icon>clear</mat-icon>
+              Effacer les filtres
+            </button>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Résultats -->
+  <div class="search-results">
+    <!-- Compteur de résultats -->
+    <div *ngIf="hasSearched && !isLoading" class="results-info">
+      <div class="results-count">
+        <mat-icon>find_in_page</mat-icon>
+        <span>{{ totalResults }} résultat(s) trouvé(s)</span>
+        <span *ngIf="searchQuery" class="search-query">pour "{{ searchQuery }}"</span>
+      </div>
+      <div *ngIf="sourceChips.length > 0">
+        <mat-chip-list>
+          <mat-chip *ngFor="let chip of sourceChips">
+            {{ chip.name }}
+            <button mat-icon-button (click)="removeSource(chip.id)">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-chip>
+        </mat-chip-list>
+      </div>
+
+    </div>
+
+    <!-- États de chargement -->
+    <div *ngIf="isLoading" class="loading-section">
+      <div class="skeleton-cards">
+        <mat-card *ngFor="let item of [1,2,3,4,5,6]" class="skeleton-card">
+          <div class="skeleton-image"></div>
+          <mat-card-content>
+            <div class="skeleton-line short"></div>
+            <div class="skeleton-line medium"></div>
+            <div class="skeleton-line long"></div>
+            <div class="skeleton-line short"></div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Résultats de recherche -->
+    <app-card 
+      *ngIf="!isLoading && hasSearched"
+      [articles]="articles"
+      (openArticle)="onOpenArticle($event)">
+    </app-card>
+
+    <!-- Message aucun résultat -->
+    <div *ngIf="!isLoading && hasSearched && articles.length === 0" class="no-results">
+      <mat-icon class="no-results-icon">search_off</mat-icon>
+      <h3>Aucun résultat trouvé</h3>
+      <p>Essayez de modifier vos critères de recherche</p>
+      <button mat-raised-button color="primary" (click)="onClearFilters()">
+        <mat-icon>refresh</mat-icon>
+        Nouvelle recherche
+      </button>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="articles.length > 0 && !isLoading" class="pagination-section">
+      <div class="pagination-info">
+        Page {{ currentPage }} sur {{ getTotalPages() }} • {{ totalResults }} articles au total
+      </div>
+      
+      <div class="pagination-controls">
+        <button 
+          mat-raised-button 
+          (click)="previousPage()" 
+          [disabled]="!hasPreviousPage() || isLoading"
+          class="pagination-btn">
+          <mat-icon>chevron_left</mat-icon>
+          Précédent
+        </button>
+        
+        <button 
+          mat-raised-button 
+          (click)="nextPage()" 
+          [disabled]="!hasNextPage() || isLoading"
+          class="pagination-btn">
+          Suivant
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

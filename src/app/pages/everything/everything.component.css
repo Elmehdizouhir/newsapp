@@ -1,0 +1,271 @@
+/* // everything.component.scss */
+.everything-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+.search-header {
+  text-align: center;
+  margin-bottom: 32px;
+  
+  h1 {
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  
+  p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+.search-filters {
+  margin-bottom: 32px;
+}
+
+.filters-card {
+  padding: 0;
+  
+  mat-card-content {
+    padding: 24px;
+  }
+}
+
+.search-bar {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.search-field {
+  flex: 1;
+  
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+.search-btn {
+  height: 56px;
+  min-width: 140px;
+  
+  @media (max-width: 768px) {
+    width: 100%;
+    height: 48px;
+  }
+}
+
+.advanced-filters {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 24px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.filter-field {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clear-btn {
+  color: #666;
+  
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+/* // Résultats */
+.search-results {
+  min-height: 400px;
+}
+
+.results-info {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #1976d2;
+}
+
+.results-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #333;
+  font-weight: 500;
+  
+  mat-icon {
+    color: #1976d2;
+  }
+}
+
+.search-query {
+  color: #666;
+  font-style: italic;
+}
+
+/* // États de chargement (reprendre les styles du home) */
+.loading-section {
+  margin-top: 32px;
+}
+
+.skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+}
+
+.skeleton-card {
+  height: 400px;
+  
+  .skeleton-image {
+    height: 200px;
+    background: #e0e0e0;
+    border-radius: 4px 4px 0 0;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  
+  .skeleton-line {
+    background: #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    animation: pulse 1.5s ease-in-out infinite;
+    
+    &.short {
+      height: 16px;
+      width: 60%;
+    }
+    
+    &.medium {
+      height: 14px;
+      width: 80%;
+    }
+    
+    &.long {
+      height: 14px;
+      width: 100%;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* // Aucun résultat */
+.no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: #666;
+  
+  .no-results-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 24px;
+    color: #ccc;
+  }
+  
+  h3 {
+    margin-bottom: 12px;
+    color: #333;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+  }
+}
+
+/* // Pagination */
+.pagination-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 0;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+  
+  @media (max-width: 768px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.pagination-info {
+  color: #666;
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 12px;
+  
+  @media (max-width: 480px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.pagination-btn {
+  min-width: 120px;
+  
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* // Snackbar personnalisé */
+::ng-deep .error-snackbar {
+  background: #f44336;
+  color: white;
+  
+  .mat-simple-snackbar-action {
+    color: white;
+  }
+}
+
